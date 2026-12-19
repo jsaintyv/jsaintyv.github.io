@@ -1,22 +1,136 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <!-- cache disable -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    
-    <!-- Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'" />
-    
-    <link rel="icon" type="image/svg+xml" href="/icons.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pivot Table Explorer</title>
-    <script type="module" crossorigin src="/assets/index-DC854mJp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DKJ0qM_V.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jérôme Saint-Yves</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --card: #1a1d27;
+        --text: #e6e8ee;
+        --muted: #9aa0b0;
+        --accent: #7c6cff;
+        --accent-soft: rgba(124, 108, 255, 0.15);
+        --border: #2a2e3d;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 3rem 1.5rem;
+      }
+      main { max-width: 720px; width: 100%; }
+      header { text-align: center; margin-bottom: 2.5rem; }
+      h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+      .tagline { color: var(--muted); font-size: 1.05rem; }
+      .links { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.25rem; flex-wrap: wrap; }
+      .links a {
+        color: var(--text);
+        text-decoration: none;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .links a:hover { border-color: var(--accent); background: var(--accent-soft); }
+      section { margin-bottom: 2rem; }
+      h2 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+      ul li a {
+        color: var(--text);
+        text-decoration: none;
+        background: var(--card);
+        border: 1px solid var(--border);
+        display: block;
+        padding: 0.7rem 1rem;
+        border-radius: 10px;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      ul li a:hover { border-color: var(--accent); background: var(--accent-soft); }
+      ul li a span.arrow { color: var(--muted); float: right; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1rem 1.2rem;
+      }
+      .card strong { color: var(--accent); }
+      .card p { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+      .aoc-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 0.15rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+      }
+      footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <main>
+      <header>
+        <h1>Hi, I'm Jérôme 👋</h1>
+        <p class="tagline">Software development enthusiast. I started programming at 8 years old on a TO7/70 and never stopped since.</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/j%C3%A9r%C3%B4me-saint-yves-17205a25/" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a href="#adventofcode">🎄 Advent of Code 2026</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>🚩 CTF Writeups</h2>
+        <ul>
+          <li><a href="https://github.com/jsaintyv/Fcsc2026WriteUp" target="_blank" rel="noopener">FCSC 2026 <span class="arrow">→</span></a></li>
+          <li><a href="https://github.com/jsaintyv/CtfXmasRootMe2025" target="_blank" rel="noopener">RootMe Xmas 2025 <span class="arrow">→</span></a></li>
+          <li><a href="https://github.com/jsaintyv/Fcsc2025WriteUp" target="_blank" rel="noopener">FCSC 2025 <span class="arrow">→</span></a></li>
+          <li><a href="https://github.com/jsaintyv/Fcsc2024writeup" target="_blank" rel="noopener">FCSC 2024 <span class="arrow">→</span></a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>🎮 Current project</h2>
+        <div class="card">
+          <strong>Vitki Adventure</strong> — a Godot game project
+          <p style="margin-top: 0.6rem;">
+            <a href="vitki/vitki.html" style="color: var(--accent); text-decoration: none; margin-right: 1.2rem;">▶ Play the game</a>
+            <a href="https://github.com/jsaintyv/vitki-adventure" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">View source on GitHub →</a>
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>📱 Older project</h2>
+        <ul>
+          <li><a href="https://github.com/jsaintyv/JEnseigne" target="_blank" rel="noopener">J'Enseigne — old Android app (no longer maintained) <span class="arrow">→</span></a></li>
+        </ul>
+      </section>
+
+      <section id="adventofcode">
+        <h2>🎄 Advent of Code 2026</h2>
+        <div class="card">
+          <p>Join my private leadboard on <a href="https://adventofcode.com/2026" target="_blank" rel="noopener" style="color: var(--accent);">adventofcode.com/2026</a> with this code:</p>
+          <p style="margin-top: 0.6rem; font-size: 1.1rem;"><span class="aoc-code">1844559-f65dbf07</span></p>
+        </div>
+      </section>
+
+      <footer>Built with vanilla HTML &amp; CSS — jsaintyv.github.io</footer>
+    </main>
   </body>
 </html>
